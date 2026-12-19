@@ -112,7 +112,7 @@ label.check { display: inline-flex; align-items: center; gap: 6px; color: var(--
 /* =================================================== HOMEPAGE */
 body.home { background: var(--lav); padding: 14px; }
 .shell {
-  position: relative; max-width: 1480px; margin: 0 auto; border-radius: 28px; overflow: hidden;
+  position: relative; max-width: 1480px; margin: 0 auto; border-radius: 28px; overflow: clip;
   background: #000; box-shadow: 0 40px 100px -30px rgba(40, 20, 90, .55);
 }
 
