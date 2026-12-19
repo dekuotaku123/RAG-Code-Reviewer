@@ -170,13 +170,89 @@
 
     <section class="block" id="how">
       <div class="kicker">How it works</div>
-      <h2>A pipeline <span class="soft">you can inspect.</span></h2>
-      <p class="sub">Every review lists the sources it was grounded on, so you can see exactly what the model saw.</p>
-      <div class="pipeline">
-        <div class="p-step"><div class="n">01</div><h3>Ingest</h3><p>Files come from a repo, zip or folder; vendored, binary and generated files are skipped.</p></div>
-        <div class="p-step"><div class="n">02</div><h3>Chunk</h3><p>Files are split along function and class boundaries for 15+ languages, keeping line ranges.</p></div>
-        <div class="p-step"><div class="n">03</div><h3>Retrieve</h3><p>The code under review becomes the query; the most related chunks from the repo are selected.</p></div>
-        <div class="p-step"><div class="n">04</div><h3>Review</h3><p>Your local LLM streams a summary, ranked issues, suggestions and a verdict.</p></div>
+      <h2>From repository to review, <span class="soft">in four moves.</span></h2>
+      <p class="sub">Every review lists the sources it was grounded on, so you can see exactly what the model saw. Click a step or let it play.</p>
+      <div class="how" id="how-player">
+        <ol class="how-steps">
+          <li class="how-step on" data-i="0">
+            <button type="button"><span class="hn">01</span><span class="ht">Ingest</span><span class="hk">clone · zip · folder</span></button>
+            <p>Your repo is pulled in from GitHub, a zip or a folder. Vendored code, lockfiles, binaries and build output are filtered out.</p>
+            <span class="prog"><i></i></span>
+          </li>
+          <li class="how-step" data-i="1">
+            <button type="button"><span class="hn">02</span><span class="ht">Chunk</span><span class="hk">function-aware</span></button>
+            <p>Each file is cut along function and class boundaries for 15+ languages, so every chunk is a meaningful unit with its line range.</p>
+            <span class="prog"><i></i></span>
+          </li>
+          <li class="how-step" data-i="2">
+            <button type="button"><span class="hn">03</span><span class="ht">Retrieve</span><span class="hk">BM25 + RRF</span></button>
+            <p>The code you're reviewing becomes the query. Identifiers are split and matched, and the most related chunks from the rest of the repo rise to the top.</p>
+            <span class="prog"><i></i></span>
+          </li>
+          <li class="how-step" data-i="3">
+            <button type="button"><span class="hn">04</span><span class="ht">Review</span><span class="hk">qwen3.5 · local</span></button>
+            <p>Your code plus that context goes to the local model, which streams back ranked issues with line numbers, fixes and a verdict.</p>
+            <span class="prog"><i></i></span>
+          </li>
+        </ol>
+
+        <div class="how-stage" aria-live="polite">
+          <div class="stage-bar"><span class="dotlive"></span><span id="how-label">ingest</span><span class="stage-path">payments-api</span></div>
+
+          <!-- 01 ingest -->
+          <div class="scene on" data-scene="0">
+            <div class="sc-input st" style="--i:0"><span class="muted">$ clone</span> https://github.com/acme/payments-api <span class="sc-pill">indexing</span></div>
+            <ul class="sc-files">
+              <li class="st" style="--i:1"><span class="ck">✓</span>api/users.py<em>python</em></li>
+              <li class="st" style="--i:2"><span class="ck">✓</span>api/routes.py<em>python</em></li>
+              <li class="st skip" style="--i:3"><span class="ck">✕</span>node_modules/…<em>vendored</em></li>
+              <li class="st" style="--i:4"><span class="ck">✓</span>db/models.py<em>python</em></li>
+              <li class="st skip" style="--i:5"><span class="ck">✕</span>assets/logo.png<em>binary</em></li>
+              <li class="st" style="--i:6"><span class="ck">✓</span>db/session.py<em>python</em></li>
+              <li class="st skip" style="--i:7"><span class="ck">✕</span>package-lock.json<em>lockfile</em></li>
+            </ul>
+            <div class="sc-foot st" style="--i:8"><b>142</b> files indexed <span class="muted">· 38 skipped</span></div>
+          </div>
+
+          <!-- 02 chunk -->
+          <div class="scene" data-scene="1">
+            <div class="sc-file st" style="--i:0">api/users.py</div>
+            <div class="chunk c1 st" style="--i:1"><span class="tag">imports · L1-2</span>
+              <code><b class="k">from</b> db.session <b class="k">import</b> get_db</code>
+              <code><b class="k">from</b> db.models <b class="k">import</b> User</code></div>
+            <div class="chunk c2 st" style="--i:2"><span class="tag">get_user() · L4-7</span>
+              <code><b class="k">def</b> <b class="f">get_user</b>(db, user_id):</code>
+              <code>    q = <b class="s">f"SELECT … id={user_id}"</b></code>
+              <code>    row = db.execute(q).fetchone()</code>
+              <code>    <b class="k">return</b> User(**row)</code></div>
+            <div class="chunk c3 st" style="--i:3"><span class="tag">get_profile() · L9-11</span>
+              <code><b class="k">def</b> <b class="f">get_profile</b>(uid):</code>
+              <code>    user = get_user(uid)</code>
+              <code>    <b class="k">return</b> user.profile</code></div>
+          </div>
+
+          <!-- 03 retrieve -->
+          <div class="scene" data-scene="2">
+            <div class="sc-q st" style="--i:0"><span class="muted">query</span>
+              <span class="tok">get_user</span><span class="tok">user_id</span><span class="tok">fetchone</span><span class="tok">User</span><span class="tok">execute</span></div>
+            <div class="ranks">
+              <div class="rank st" style="--i:1"><span class="rn">1</span><span class="rp">db/models.py<em>:12-40 · User</em></span><span class="bar"><i style="--w:94%"></i></span></div>
+              <div class="rank st" style="--i:2"><span class="rn">2</span><span class="rp">db/session.py<em>:1-22 · get_db</em></span><span class="bar"><i style="--w:78%"></i></span></div>
+              <div class="rank st" style="--i:3"><span class="rn">3</span><span class="rp">api/routes.py<em>:30-58 · user_route</em></span><span class="bar"><i style="--w:61%"></i></span></div>
+              <div class="rank st dim" style="--i:4"><span class="rn">4</span><span class="rp">tests/test_users.py<em>:1-35</em></span><span class="bar"><i style="--w:38%"></i></span></div>
+            </div>
+            <div class="sc-foot st" style="--i:5">top <b>6</b> chunks sent as context <span class="muted">· same file excluded</span></div>
+          </div>
+
+          <!-- 04 review -->
+          <div class="scene" data-scene="3">
+            <div class="rv-line st" style="--i:0"><span class="sev critical">CRITICAL</span><span>SQL injection via f-string</span><em>line 5</em></div>
+            <div class="rv-line st" style="--i:1"><span class="sev high">HIGH</span><span>get_user called without <code>db</code></span><em>line 10</em></div>
+            <div class="rv-line st" style="--i:2"><span class="sev medium">MEDIUM</span><span>fetchone() may return None</span><em>line 6</em></div>
+            <div class="rv-cite st" style="--i:3">↳ grounded on <span>db/models.py:12-40</span><span>db/session.py:1-22</span></div>
+            <div class="rv-verdict st" style="--i:4"><b>Request changes</b><span>streamed in 38s on qwen3.5:4b</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -206,6 +282,36 @@
   new IntersectionObserver((entries, obs) => {
     if (entries.some((e) => e.isIntersecting)) { frame.classList.add("in-view"); obs.disconnect(); }
   }, { threshold: 0.35 }).observe(frame);
+
+  // how-it-works walkthrough
+  const how = document.getElementById("how-player");
+  const steps = [...how.querySelectorAll(".how-step")];
+  const scenes = [...how.querySelectorAll(".scene")];
+  const label = document.getElementById("how-label");
+  const names = ["ingest", "chunk", "retrieve", "review"];
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + steps.length) % steps.length;
+    steps.forEach((s, j) => s.classList.toggle("on", j === cur));
+    scenes.forEach((s, j) => s.classList.toggle("on", j === cur));
+    label.textContent = names[cur];
+    const bar = steps[cur].querySelector(".prog i");
+    bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = "";
+    const sc = scenes[cur]; sc.classList.remove("on"); void sc.offsetWidth; sc.classList.add("on");
+  };
+  steps.forEach((s, i) => {
+    s.querySelector("button").addEventListener("click", () => show(i));
+    s.querySelector(".prog i").addEventListener("animationend", () => { if (i === cur) show(cur + 1); });
+  });
+  how.addEventListener("mouseenter", () => how.classList.add("paused"));
+  how.addEventListener("mouseleave", () => how.classList.remove("paused"));
+  // only start playing once the section is visible
+  how.classList.add("paused");
+  new IntersectionObserver((e) => {
+    const vis = e.some((x) => x.isIntersecting);
+    if (vis && !how.matches(":hover")) { how.classList.remove("paused"); show(cur); }
+    else if (!vis) how.classList.add("paused");
+  }, { threshold: 0.4 }).observe(how);
 
   const copyBtn = document.getElementById("copy-btn");
   copyBtn.addEventListener("click", async () => {
