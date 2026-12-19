@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Code Reviewer — context-aware code review on your local LLM</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c8cff'/><text x='16' y='21' font-size='13' text-anchor='middle' font-family='monospace' font-weight='800' fill='%230b0d12'>RC</text></svg>">
+</head>
+<body class="home">
+  <nav>
+    <a class="logo" href="/"><span class="logo-mark">RC</span>RAG Code Reviewer</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="/docs">API</a>
+      <a class="btn primary" href="/workspace">Open workspace →</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">● 100% local · powered by Ollama</div>
+        <h1>Code reviews that <span class="grad">understand your whole codebase.</span></h1>
+        <p class="lead">
+          RAG Code Reviewer indexes your repository, retrieves the code that matters for each change —
+          callers, definitions, conventions — and asks your local LLM for a grounded, line-by-line review.
+          Your code never leaves your machine.
+        </p>
+        <div class="cta">
+          <a class="btn primary lg" href="/workspace">Start reviewing</a>
+          <a class="btn lg" href="#how">See how it works</a>
+        </div>
+        <div class="status-line">
+          <span class="pill" id="st-ollama"><span class="dot"></span>Checking Ollama…</span>
+          <span class="pill" id="st-model"><span class="dot"></span>Model</span>
+          <span class="pill" id="st-retrieval"><span class="dot"></span>Retrieval</span>
+        </div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>api/users.py — review</span></div>
+        <div class="mock-body">
+<pre><span class="k">def</span> <span class="f">get_user</span>(db, user_id):
+    q = <span class="s">f"SELECT * FROM users"</span>
+<span class="bad">    q += <span class="s">f" WHERE id={user_id}"</span></span>    row = db.execute(q).fetchone()
+    <span class="k">return</span> User(**row)
+
+<span class="k">def</span> <span class="f">get_profile</span>(db, uid):
+<span class="bad">    user = get_user(uid)</span>    <span class="k">return</span> user.profile
+<span class="c"># retrieved: db/models.py:12-40</span></pre>
+          <div class="review">
+            <h4>Issues</h4>
+            <div class="item"><span class="sev critical">CRITICAL</span><b>SQL injection via f-string</b><small>line 3 — use a parameterized query.</small></div>
+            <div class="item"><span class="sev high">HIGH</span><b>Wrong call signature</b><small>line 8 — <code>get_user</code> expects <code>(db, user_id)</code>.</small></div>
+            <div class="item"><span class="sev medium">MEDIUM</span><b>None not handled</b><small>line 4 — <code>fetchone()</code> may return None.</small><div class="src">↳ db/models.py:12-40</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="block" id="features">
+    <h2>Built for real projects, not snippets</h2>
+    <p class="sub">A plain LLM reviews code in isolation. Retrieval-augmented review sees how your code connects to everything around it.</p>
+    <div class="features">
+      <div class="feature"><div class="ic">⌕</div><h3>Repository-aware retrieval</h3><p>Hybrid search over structure-aware chunks — code-tokenized BM25 plus optional embeddings, fused with reciprocal rank fusion.</p></div>
+      <div class="feature"><div class="ic">⛨</div><h3>Private by design</h3><p>Runs entirely on your hardware with Ollama and <code>qwen3.5</code>. No API keys, no code uploaded to third parties.</p></div>
+      <div class="feature"><div class="ic">±</div><h3>Files or diffs</h3><p>Review a whole file or paste a unified diff from <code>git diff</code> to review just the change, in the context of the repo.</p></div>
+      <div class="feature"><div class="ic">◎</div><h3>Severity-ranked findings</h3><p>Issues tagged Critical → Info, with line numbers you can click to jump straight to the code, plus concrete fixes.</p></div>
+      <div class="feature"><div class="ic">❝</div><h3>Ask your codebase</h3><p>Chat with the repository: “where is auth handled?”, “what calls this function?” — answers cite the source.</p></div>
+      <div class="feature"><div class="ic">⇪</div><h3>Import anything</h3><p>Clone a GitHub URL, upload a .zip or a folder, or just paste code. Review history is saved per project.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="how">
+    <h2>How it works</h2>
+    <p class="sub">A small, transparent retrieval pipeline you can inspect — every review lists the sources it was grounded on.</p>
+    <div class="pipeline">
+      <div class="step"><div class="bar"></div><h3>Ingest</h3><p>Files are collected from a repo, zip or folder; vendored, binary and generated files are skipped.</p></div>
+      <div class="step"><div class="bar"></div><h3>Chunk</h3><p>Each file is split along function and class boundaries for 15+ languages, keeping line ranges.</p></div>
+      <div class="step"><div class="bar"></div><h3>Retrieve</h3><p>The code under review becomes the query; the most related chunks from the rest of the repo are selected.</p></div>
+      <div class="step"><div class="bar"></div><h3>Review</h3><p>Your local LLM streams a structured review: summary, ranked issues, suggestions and a verdict.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div>
+      <h2>Ready when your model is.</h2>
+      <p>Make sure Ollama is running with <code>ollama pull qwen3.5:4b</code>, then open the workspace.</p>
+    </div>
+    <a class="btn primary lg" href="/workspace">Open workspace →</a>
+  </div>
+
+  <footer class="site">
+    <span>RAG Code Reviewer</span>
+    <span>FastAPI · SQLite · Ollama</span>
+  </footer>
+
+  <script type="module">
+    import { getHealth } from "/js/common.js";
+    const set = (id, cls, text) => {
+      const el = document.getElementById(id);
+      el.querySelector(".dot").className = "dot " + cls;
+      el.lastChild.textContent = text;
+    };
+    const h = await getHealth();
+    if (!h.ollama) {
+      set("st-ollama", "bad", "Ollama offline");
+      set("st-model", "warn", h.llm_model || "qwen3.5:4b");
+    } else {
+      set("st-ollama", "ok", "Ollama connected");
+      set("st-model", h.llm_available ? "ok" : "bad", h.llm_model + (h.llm_available ? "" : " (not pulled)"));
+    }
+    set("st-retrieval", "ok", h.embed_available ? `Hybrid · ${h.embed_model}` : "BM25 retrieval");
+  </script>
+</body>
+</html>

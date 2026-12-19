@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace — RAG Code Reviewer</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c8cff'/><text x='16' y='21' font-size='13' text-anchor='middle' font-family='monospace' font-weight='800' fill='%230b0d12'>RC</text></svg>">
+</head>
+<body>
+<div class="ws">
+  <header>
+    <a class="logo" href="/"><span class="logo-mark">RC</span>RAG Code Reviewer</a>
+    <span class="spacer"></span>
+    <span class="pill" id="llm-status"><span class="dot"></span><span>Checking…</span></span>
+    <select id="model-select" title="Model"></select>
+    <label class="check" title="Let the model reason before answering (slower, sometimes more thorough)">
+      <input type="checkbox" id="think-toggle"> Thinking
+    </label>
+  </header>
+
+  <main>
+    <!-- ============ left: projects & files ============ -->
+    <aside class="sidebar">
+      <div class="side-section">
+        <div class="side-title">Project <button class="btn ghost sm" id="new-project-btn">+ New</button></div>
+        <div class="project-select">
+          <select id="project-select"></select>
+        </div>
+        <div class="project-meta" id="project-meta"></div>
+        <div class="project-actions" id="project-actions" hidden>
+          <button class="btn sm" id="add-source-btn">+ Add code</button>
+          <button class="btn sm danger" id="delete-project-btn">Delete</button>
+        </div>
+      </div>
+      <div class="tree-wrap">
+        <input type="text" class="tree-filter" id="tree-filter" placeholder="Filter files…">
+        <ul class="tree" id="tree"></ul>
+        <div class="empty" id="tree-empty"></div>
+      </div>
+    </aside>
+
+    <!-- ============ center: editor ============ -->
+    <section class="center">
+      <div class="toolbar">
+        <div class="mode-toggle" id="mode-toggle">
+          <button data-mode="code" class="on">File</button>
+          <button data-mode="diff">Diff</button>
+        </div>
+        <input type="text" class="path" id="path-input" placeholder="path/to/file.py (optional)">
+        <select id="lang-select"></select>
+        <button class="btn sm ghost" id="save-btn" title="Save this file into the project index">Save to project</button>
+        <button class="btn sm ghost" id="clear-btn">Clear</button>
+      </div>
+      <div class="editor">
+        <div class="gutter" id="gutter">1</div>
+        <div class="line-hl" id="line-hl"></div>
+        <textarea class="code" id="code" spellcheck="false" autocomplete="off"
+          placeholder="Paste code here, pick a file from the project, or switch to Diff and paste the output of `git diff`…"></textarea>
+      </div>
+      <div class="editor-foot">
+        <div class="chips" id="focus-chips">
+          <button class="chip on" data-focus="bugs">Bugs</button>
+          <button class="chip on" data-focus="security">Security</button>
+          <button class="chip on" data-focus="performance">Performance</button>
+          <button class="chip on" data-focus="readability">Readability</button>
+          <button class="chip" data-focus="tests">Tests</button>
+        </div>
+        <span class="grow"></span>
+        <button class="btn primary" id="review-btn">Review code</button>
+      </div>
+      <div class="editor-foot" style="padding-top:0;border-top:0">
+        <input type="text" class="instructions" id="instructions" placeholder="Extra instructions (optional), e.g. “this runs in a hot loop” or “we target Python 3.10”">
+      </div>
+    </section>
+
+    <!-- ============ right: results ============ -->
+    <section class="right">
+      <div class="tabs" id="tabs">
+        <button data-tab="review" class="on">Review</button>
+        <button data-tab="ask">Ask the codebase</button>
+        <button data-tab="history">History</button>
+      </div>
+
+      <div class="tab-body on" id="tab-review">
+        <div class="placeholder" id="review-placeholder">
+          <div class="big">◎</div>
+          <h3>No review yet</h3>
+          <p>Open a file or paste code, choose focus areas, and press <b>Review code</b>. Related code from your project is retrieved automatically.</p>
+        </div>
+        <div class="pad" id="review-out" hidden></div>
+      </div>
+
+      <div class="tab-body" id="tab-ask">
+        <div class="chat-log" id="chat-log">
+          <div class="placeholder" id="chat-placeholder">
+            <div class="big">❝</div>
+            <h3>Ask about your code</h3>
+            <p>“Where is authentication handled?” · “What calls <code>parse_config</code>?” · “Explain the data flow of uploads.”</p>
+          </div>
+        </div>
+        <div class="chat-input">
+          <textarea id="chat-input" placeholder="Ask a question… (Enter to send, Shift+Enter for newline)"></textarea>
+          <button class="btn primary" id="chat-send">Send</button>
+        </div>
+      </div>
+
+      <div class="tab-body" id="tab-history">
+        <div id="history-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ modal: new project / add code ============ -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">New project</h3>
+    <p class="hint" id="modal-hint">Index a codebase so reviews can use it as context.</p>
+    <label class="field" id="name-field"><span>Project name</span><input type="text" id="project-name" placeholder="my-service"></label>
+    <div class="src-tabs" id="src-tabs">
+      <button data-src="git" class="on">GitHub URL</button>
+      <button data-src="zip">.zip</button>
+      <button data-src="folder">Folder</button>
+      <button data-src="none">Empty</button>
+    </div>
+    <div data-pane="git">
+      <label class="field"><span>Repository URL</span><input type="url" id="repo-url" placeholder="https://github.com/owner/repo"></label>
+      <label class="field"><span>Branch (optional)</span><input type="text" id="repo-branch" placeholder="main"></label>
+    </div>
+    <div data-pane="zip" hidden>
+      <div class="drop" id="zip-drop">Drop a <b>.zip</b> here or click to choose<br><small id="zip-name"></small></div>
+      <input type="file" id="zip-input" accept=".zip" hidden>
+    </div>
+    <div data-pane="folder" hidden>
+      <div class="drop" id="folder-drop">Click to choose a project folder<br><small id="folder-name">node_modules, .git, build outputs and binaries are skipped</small></div>
+      <input type="file" id="folder-input" webkitdirectory multiple hidden>
+    </div>
+    <div data-pane="none" hidden>
+      <p class="hint" style="margin:0">Start empty — paste code in the editor and use <b>Save to project</b> to add files.</p>
+    </div>
+    <div class="actions">
+      <span class="msg-line" id="modal-msg"></span>
+      <button class="btn ghost" id="modal-cancel">Cancel</button>
+      <button class="btn primary" id="modal-ok">Create</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/js/workspace.js"></script>
+</body>
+</html>
