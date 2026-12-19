@@ -9,185 +9,219 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body class="home">
-  <div class="bg-glow" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
+<div class="shell">
 
-  <!-- ================= header ================= -->
-  <nav class="topnav" id="topnav">
-    <div class="nav-inner">
-      <a class="logo" href="/">
-        <span class="logo-mark">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7 3 12l5 5"/><path d="m16 7 5 5-5 5"/><path d="m13.5 4.5-3 15"/></svg>
-        </span>
-        <span>RAG <span class="dim">Code Reviewer</span></span>
-      </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="/docs">API</a>
+  <!-- ================= hero stage ================= -->
+  <div class="stage">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <div class="stage-noise" aria-hidden="true"></div>
+    <svg class="orbits" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <ellipse cx="760" cy="400" rx="600" ry="190" transform="rotate(-14 760 400)"/>
+      <path d="M300 940 C 520 560, 900 300, 1460 120"/>
+      <path d="M-40 520 C 260 470, 520 520, 700 640"/>
+      <circle cx="1188" cy="232" r="3.5"/>
+      <circle cx="512" cy="650" r="3"/>
+    </svg>
+
+    <nav class="topnav" id="topnav">
+      <div class="nav-inner">
+        <a class="brand" href="/">RAG<span class="dim">Review</span></a>
+        <div class="nav-right">
+          <span class="nav-links">
+            <a class="pill" href="#features">Features</a>
+            <a class="pill" href="#how">How it works</a>
+            <a class="pill" href="/docs">API</a>
+          </span>
+          <span class="pill nav-status" id="nav-status" title="Local model status"><span class="dot"></span><span class="lbl">Checking</span></span>
+          <a class="pill solid" href="/workspace">Workspace <span class="arr">↗</span></a>
+        </div>
       </div>
-      <div class="nav-right">
-        <span class="nav-status" id="nav-status" title="Local model status"><span class="dot"></span><span class="lbl">checking…</span></span>
-        <a class="nav-gh" href="https://github.com/dekuotaku123/RAG-Code-Reviewer" title="GitHub repository" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        </a>
-        <a class="btn primary" href="/workspace">Open workspace</a>
+    </nav>
+
+    <header class="hero">
+      <h1 class="headline">
+        <span class="ln in1"><span class="brace">}</span>RAG Reviewer</span>
+        <span class="ln">Context-Aware Code</span>
+        <span class="ln">Review on Your</span>
+        <span class="ln in4">L<span class="ring"></span>cal LLM</span>
+      </h1>
+      <div class="hero-side">
+        <p>Indexes your repository, retrieves the callers, definitions and conventions around every change,
+          and streams a grounded line-by-line review from qwen3.5 running on Ollama.</p>
+        <div class="cta">
+          <a class="pill dark lg" href="/workspace">Start reviewing <span class="arr">↗</span></a>
+          <a class="pill lg" href="#how">How it works</a>
+        </div>
+        <div class="install">
+          <span class="prompt">$</span><code id="install-cmd">ollama pull qwen3.5:4b</code>
+          <button class="copy-btn" id="copy-btn" title="Copy command" aria-label="Copy command">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="steps">
+      <div class="step-card h1">
+        <span class="mini">Powered by</span>
+        <div class="chips-row" style="margin-top:14px">
+          <span class="chip-dot" style="background:#f3eeff" title="Ollama">OL</span>
+          <span class="chip-dot" style="background:#c4b0ff" title="qwen3.5">QW</span>
+          <span class="chip-dot" style="background:#9b80f5" title="FastAPI">FA</span>
+          <span class="chip-dot" style="background:#6f52d9;color:#fff" title="SQLite">SQ</span>
+        </div>
+        <span class="link-line" style="top:44px;left:72%;right:-14px"></span>
+      </div>
+      <div class="step-card h2">
+        <div class="num">100%</div>
+        <div class="cap">Local inference — no code leaves your machine</div>
+      </div>
+      <div class="step-card h3">
+        <div class="num">15+</div>
+        <div class="cap">Languages with structure-aware chunking</div>
+        <span class="link-line" style="bottom:58px;left:62%;right:-14px"></span>
+      </div>
+      <div class="step-card h4">
+        <div class="num">0</div>
+        <div class="cap">API keys or accounts needed</div>
       </div>
     </div>
-  </nav>
+  </div>
 
-  <!-- ================= hero ================= -->
-  <header class="hero">
-    <div class="hero-copy">
-      <a class="announce" href="#how"><span class="tag">Local-first</span> Runs on your machine with Ollama + qwen3.5 <span class="arr">→</span></a>
-      <h1>Code review that knows<br><span class="grad">your entire codebase.</span></h1>
-      <p class="lead">
-        Point it at a repository. For every file or diff, RAG Code Reviewer retrieves the
-        <b>callers, definitions and conventions</b> around it, then streams a grounded,
-        line-by-line review from your local LLM.
-      </p>
-      <div class="cta">
-        <a class="btn primary lg glow" href="/workspace">Start reviewing <span class="arr">→</span></a>
-        <a class="btn lg" href="#how">How it works</a>
-      </div>
-      <div class="install">
-        <span class="prompt">$</span><code id="install-cmd">ollama pull qwen3.5:4b</code>
-        <button class="copy-btn" id="copy-btn" title="Copy command" aria-label="Copy command">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-        </button>
-      </div>
-      <ul class="proof">
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Code never leaves your machine</li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>15+ languages</li>
-        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No API keys</li>
-      </ul>
-    </div>
-
-    <!-- product preview -->
-    <div class="preview-wrap" aria-hidden="true">
-      <div class="app-frame">
-        <div class="frame-bar"><i></i><i></i><i></i><span class="frame-url">localhost:8000/workspace</span></div>
-        <div class="frame-body">
-          <div class="f-side">
-            <div class="f-label">Project</div>
-            <div class="f-proj">payments-api <small>142 files</small></div>
-            <div class="f-label">Files</div>
-            <div class="f-row dir">▾ api</div>
-            <div class="f-row in"><span class="sq" style="background:#4b8bbe"></span>routes.py</div>
-            <div class="f-row in on"><span class="sq" style="background:#4b8bbe"></span>users.py</div>
-            <div class="f-row dir">▾ db</div>
-            <div class="f-row in"><span class="sq" style="background:#4b8bbe"></span>models.py</div>
-            <div class="f-row in"><span class="sq" style="background:#4b8bbe"></span>session.py</div>
-            <div class="f-row dir">▸ tests</div>
-            <div class="f-row"><span class="sq" style="background:#8f98b0"></span>README.md</div>
-          </div>
-
-          <div class="f-code">
-            <div class="f-tabbar"><span class="on">api/users.py</span><span>Diff</span></div>
-            <div class="l"><span class="n">1</span><span><span class="tk-k">from</span> db.session <span class="tk-k">import</span> get_db</span></div>
-            <div class="l"><span class="n">2</span><span><span class="tk-k">from</span> db.models <span class="tk-k">import</span> <span class="tk-t">User</span></span></div>
-            <div class="l"><span class="n">3</span><span> </span></div>
-            <div class="l"><span class="n">4</span><span><span class="tk-k">def</span> <span class="tk-f">get_user</span>(db, user_id):</span></div>
-            <div class="l bad"><span class="n">5</span><span>    q = <span class="tk-s">f"SELECT * FROM users WHERE id=</span>{user_id}<span class="tk-s">"</span></span></div>
-            <div class="l warn"><span class="n">6</span><span>    row = db.execute(q).fetchone()</span></div>
-            <div class="l"><span class="n">7</span><span>    <span class="tk-k">return</span> <span class="tk-t">User</span>(**row)</span></div>
-            <div class="l"><span class="n">8</span><span> </span></div>
-            <div class="l"><span class="n">9</span><span><span class="tk-k">def</span> <span class="tk-f">get_profile</span>(uid):</span></div>
-            <div class="l bad"><span class="n">10</span><span>    user = get_user(uid)</span></div>
-            <div class="l"><span class="n">11</span><span>    <span class="tk-k">return</span> user.profile</span></div>
-            <div class="l"><span class="n">12</span><span> </span></div>
-            <div class="l"><span class="n">13</span><span><span class="tk-k">def</span> <span class="tk-f">list_users</span>(db, limit=<span class="tk-n">50</span>):</span></div>
-            <div class="l"><span class="n">14</span><span>    <span class="tk-c"># see db/session.py for pooling</span></span></div>
-            <div class="l"><span class="n">15</span><span>    <span class="tk-k">return</span> db.query(<span class="tk-t">User</span>).limit(limit).all()</span></div>
-          </div>
-
-          <div class="f-review">
-            <div class="rv-head"><b>Review</b><span class="rv-live"><span class="dot"></span>qwen3.5:4b</span></div>
-            <div class="rv-src"><span>db/models.py:12-40</span><span>db/session.py:1-22</span><span>api/routes.py:30-58</span></div>
-            <div class="issue">
-              <div class="top"><span class="sev critical">CRITICAL</span><span class="ln">line 5</span></div>
-              <div class="ttl">SQL injection via f-string</div>
-              <p>User input is interpolated into the query. Use a bound parameter: <code>execute(q, (user_id,))</code>.</p>
+  <!-- ================= below the fold ================= -->
+  <div class="below">
+    <section class="block" id="preview">
+      <div class="kicker">Live review</div>
+      <h2>Every finding, <span class="soft">grounded in the code around it.</span></h2>
+      <p class="sub">Reviews cite the retrieved sources they used, tag each issue by severity and point at exact lines you can click to jump to.</p>
+      <div class="preview-wrap" aria-hidden="true">
+        <div class="app-frame" id="app-frame">
+          <div class="frame-bar"><i></i><i></i><i></i><span class="frame-url">localhost:8000/workspace</span></div>
+          <div class="frame-body">
+            <div class="f-side">
+              <div class="f-label">Project</div>
+              <div class="f-proj">payments-api <small>142 files</small></div>
+              <div class="f-label">Files</div>
+              <div class="f-row dir">▾ api</div>
+              <div class="f-row in"><span class="sq" style="background:#8fb3ff"></span>routes.py</div>
+              <div class="f-row in on"><span class="sq" style="background:#8fb3ff"></span>users.py</div>
+              <div class="f-row dir">▾ db</div>
+              <div class="f-row in"><span class="sq" style="background:#8fb3ff"></span>models.py</div>
+              <div class="f-row in"><span class="sq" style="background:#8fb3ff"></span>session.py</div>
+              <div class="f-row dir">▸ tests</div>
+              <div class="f-row"><span class="sq" style="background:#9b93b6"></span>README.md</div>
             </div>
-            <div class="issue">
-              <div class="top"><span class="sev high">HIGH</span><span class="ln">line 10</span></div>
-              <div class="ttl">Wrong call signature</div>
-              <p><code>get_user</code> takes <code>(db, user_id)</code> — called with one argument.</p>
+            <div class="f-code">
+              <div class="f-tabbar"><span class="on">api/users.py</span><span>Diff</span></div>
+              <div class="l"><span class="n">1</span><span><span class="tk-k">from</span> db.session <span class="tk-k">import</span> get_db</span></div>
+              <div class="l"><span class="n">2</span><span><span class="tk-k">from</span> db.models <span class="tk-k">import</span> <span class="tk-t">User</span></span></div>
+              <div class="l"><span class="n">3</span><span> </span></div>
+              <div class="l"><span class="n">4</span><span><span class="tk-k">def</span> <span class="tk-f">get_user</span>(db, user_id):</span></div>
+              <div class="l bad"><span class="n">5</span><span>    q = <span class="tk-s">f"SELECT * FROM users WHERE id=</span>{user_id}<span class="tk-s">"</span></span></div>
+              <div class="l warn"><span class="n">6</span><span>    row = db.execute(q).fetchone()</span></div>
+              <div class="l"><span class="n">7</span><span>    <span class="tk-k">return</span> <span class="tk-t">User</span>(**row)</span></div>
+              <div class="l"><span class="n">8</span><span> </span></div>
+              <div class="l"><span class="n">9</span><span><span class="tk-k">def</span> <span class="tk-f">get_profile</span>(uid):</span></div>
+              <div class="l bad"><span class="n">10</span><span>    user = get_user(uid)</span></div>
+              <div class="l"><span class="n">11</span><span>    <span class="tk-k">return</span> user.profile</span></div>
+              <div class="l"><span class="n">12</span><span> </span></div>
+              <div class="l"><span class="n">13</span><span><span class="tk-k">def</span> <span class="tk-f">list_users</span>(db, limit=<span class="tk-n">50</span>):</span></div>
+              <div class="l"><span class="n">14</span><span>    <span class="tk-c"># see db/session.py for pooling</span></span></div>
+              <div class="l"><span class="n">15</span><span>    <span class="tk-k">return</span> db.query(<span class="tk-t">User</span>).limit(limit).all()</span></div>
             </div>
-            <div class="issue">
-              <div class="top"><span class="sev medium">MEDIUM</span><span class="ln">line 6</span></div>
-              <div class="ttl">Missing row is not handled</div>
-              <p><code>fetchone()</code> returns <code>None</code> for unknown ids; <code>User(**row)</code> will raise.</p>
+            <div class="f-review">
+              <div class="rv-head"><b>Review</b><span class="rv-live"><span class="dot"></span>qwen3.5:4b</span></div>
+              <div class="rv-src"><span>db/models.py:12-40</span><span>db/session.py:1-22</span><span>api/routes.py:30-58</span></div>
+              <div class="issue">
+                <div class="top"><span class="sev critical">CRITICAL</span><span class="ln">line 5</span></div>
+                <div class="ttl">SQL injection via f-string</div>
+                <p>User input is interpolated into the query. Use a bound parameter: <code>execute(q, (user_id,))</code>.</p>
+              </div>
+              <div class="issue">
+                <div class="top"><span class="sev high">HIGH</span><span class="ln">line 10</span></div>
+                <div class="ttl">Wrong call signature</div>
+                <p><code>get_user</code> takes <code>(db, user_id)</code> — called with one argument.</p>
+              </div>
+              <div class="issue">
+                <div class="top"><span class="sev medium">MEDIUM</span><span class="ln">line 6</span></div>
+                <div class="ttl">Missing row is not handled</div>
+                <p><code>fetchone()</code> returns <code>None</code> for unknown ids; <code>User(**row)</code> will raise.</p>
+              </div>
+              <div class="verdict"><b>Request changes</b><span>1 critical · 1 high · 1 medium</span></div>
             </div>
-            <div class="verdict"><b>Request changes</b><span>1 critical · 1 high · 1 medium</span></div>
           </div>
         </div>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <!-- ================= features ================= -->
-  <section class="block" id="features">
-    <div class="kicker">Features</div>
-    <h2>Built for real projects, not snippets</h2>
-    <p class="sub">A plain LLM reviews code in isolation. Retrieval-augmented review sees how your code connects to everything around it.</p>
-    <div class="features">
-      <div class="feature"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Repository-aware retrieval</h3><p>Hybrid search over structure-aware chunks — code-tokenized BM25 plus optional embeddings, fused with reciprocal rank fusion.</p></div>
-      <div class="feature"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>Runs entirely on your hardware with Ollama and <code>qwen3.5</code>. No API keys, no code uploaded to third parties.</p></div>
-      <div class="feature"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-10.5 5.5"/></svg></div><h3>Files or diffs</h3><p>Review a whole file or paste a unified diff from <code>git diff</code> to review just the change, in the context of the repo.</p></div>
-      <div class="feature"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><h3>Severity-ranked findings</h3><p>Issues tagged Critical → Info, with line numbers you can click to jump straight to the code, plus concrete fixes.</p></div>
-      <div class="feature"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Ask your codebase</h3><p>Chat with the repository: “where is auth handled?”, “what calls this function?” — answers cite the source.</p></div>
-      <div class="feature"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></div><h3>Import anything</h3><p>Clone a GitHub URL, upload a .zip or a folder, or just paste code. Review history is saved per project.</p></div>
-    </div>
-  </section>
+    <section class="block" id="features">
+      <div class="kicker">Features</div>
+      <h2>Built for real projects, <span class="soft">not isolated snippets.</span></h2>
+      <p class="sub">A plain LLM reviews code in isolation. Retrieval-augmented review sees how your code connects to everything around it.</p>
+      <div class="features">
+        <div class="feature"><span class="idx">01</span><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Repository-aware retrieval</h3><p>Code-tokenized BM25 plus optional embeddings over structure-aware chunks, fused with reciprocal rank fusion.</p></div>
+        <div class="feature"><span class="idx">02</span><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Private by design</h3><p>Runs entirely on your hardware with Ollama and qwen3.5. No API keys, nothing uploaded to third parties.</p></div>
+        <div class="feature"><span class="idx">03</span><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 4-6 3-10.5 5.5"/></svg></div><h3>Files or diffs</h3><p>Review a whole file, or paste a unified diff from git to review only the change — in the context of the repo.</p></div>
+        <div class="feature"><span class="idx">04</span><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div><h3>Severity-ranked findings</h3><p>Critical → Info, with clickable line numbers that jump straight to the code, and concrete fixes.</p></div>
+        <div class="feature"><span class="idx">05</span><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Ask your codebase</h3><p>“Where is auth handled?” “What calls this function?” Answers cite the exact source ranges.</p></div>
+        <div class="feature"><span class="idx">06</span><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/></svg></div><h3>Import anything</h3><p>Clone a GitHub URL, upload a zip or a folder, or just paste code. History is saved per project.</p></div>
+      </div>
+    </section>
 
-  <section class="block" id="how">
-    <div class="kicker">How it works</div>
-    <h2>A pipeline you can inspect</h2>
-    <p class="sub">Every review lists the sources it was grounded on, so you can see exactly what the model saw.</p>
-    <div class="pipeline">
-      <div class="step"><div class="bar"></div><h3>Ingest</h3><p>Files are collected from a repo, zip or folder; vendored, binary and generated files are skipped.</p></div>
-      <div class="step"><div class="bar"></div><h3>Chunk</h3><p>Each file is split along function and class boundaries for 15+ languages, keeping line ranges.</p></div>
-      <div class="step"><div class="bar"></div><h3>Retrieve</h3><p>The code under review becomes the query; the most related chunks from the rest of the repo are selected.</p></div>
-      <div class="step"><div class="bar"></div><h3>Review</h3><p>Your local LLM streams a structured review: summary, ranked issues, suggestions and a verdict.</p></div>
-    </div>
-  </section>
+    <section class="block" id="how">
+      <div class="kicker">How it works</div>
+      <h2>A pipeline <span class="soft">you can inspect.</span></h2>
+      <p class="sub">Every review lists the sources it was grounded on, so you can see exactly what the model saw.</p>
+      <div class="pipeline">
+        <div class="p-step"><div class="n">01</div><h3>Ingest</h3><p>Files come from a repo, zip or folder; vendored, binary and generated files are skipped.</p></div>
+        <div class="p-step"><div class="n">02</div><h3>Chunk</h3><p>Files are split along function and class boundaries for 15+ languages, keeping line ranges.</p></div>
+        <div class="p-step"><div class="n">03</div><h3>Retrieve</h3><p>The code under review becomes the query; the most related chunks from the repo are selected.</p></div>
+        <div class="p-step"><div class="n">04</div><h3>Review</h3><p>Your local LLM streams a summary, ranked issues, suggestions and a verdict.</p></div>
+      </div>
+    </section>
 
-  <div class="cta-band">
-    <div>
-      <h2>Ready when your model is.</h2>
-      <p>Make sure Ollama is running with <code>qwen3.5:4b</code>, then open the workspace.</p>
+    <div class="cta-band">
+      <div>
+        <h2>Ready when your model is.</h2>
+        <p>Start Ollama with <code>qwen3.5:4b</code>, then open the workspace.</p>
+      </div>
+      <a class="pill solid lg" href="/workspace">Open workspace <span class="arr">↗</span></a>
     </div>
-    <a class="btn primary lg glow" href="/workspace">Open workspace <span class="arr">→</span></a>
+
+    <footer class="site">
+      <div class="inner"><span>RAG Code Reviewer</span><span>FastAPI · SQLite · Ollama</span></div>
+    </footer>
   </div>
+</div>
 
-  <footer class="site">
-    <div class="inner"><span>RAG Code Reviewer</span><span>FastAPI · SQLite · Ollama</span></div>
-  </footer>
+<script type="module">
+  import { getHealth } from "/js/common.js";
 
-  <script type="module">
-    import { getHealth } from "/js/common.js";
+  const nav = document.getElementById("topnav");
+  const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-    const nav = document.getElementById("topnav");
-    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+  const frame = document.getElementById("app-frame");
+  new IntersectionObserver((entries, obs) => {
+    if (entries.some((e) => e.isIntersecting)) { frame.classList.add("in-view"); obs.disconnect(); }
+  }, { threshold: 0.35 }).observe(frame);
 
-    const copyBtn = document.getElementById("copy-btn");
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(document.getElementById("install-cmd").textContent);
-        copyBtn.classList.add("done");
-        setTimeout(() => copyBtn.classList.remove("done"), 1400);
-      } catch {}
-    });
+  const copyBtn = document.getElementById("copy-btn");
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("install-cmd").textContent);
+      copyBtn.classList.add("done");
+      setTimeout(() => copyBtn.classList.remove("done"), 1400);
+    } catch {}
+  });
 
-    const st = document.getElementById("nav-status");
-    const h = await getHealth();
-    const dot = st.querySelector(".dot"), lbl = st.querySelector(".lbl");
-    if (!h.ollama) { dot.className = "dot bad"; lbl.textContent = "ollama offline"; st.title = "Start Ollama: ollama serve"; }
-    else if (!h.llm_available) { dot.className = "dot warn"; lbl.textContent = `${h.llm_model} not pulled`; }
-    else { dot.className = "dot ok"; lbl.textContent = `${h.llm_model} ready`; st.title = h.embed_available ? `Hybrid retrieval · ${h.embed_model}` : "BM25 retrieval"; }
-  </script>
+  const st = document.getElementById("nav-status");
+  const h = await getHealth();
+  const dot = st.querySelector(".dot"), lbl = st.querySelector(".lbl");
+  if (!h.ollama) { dot.className = "dot bad"; lbl.textContent = "Ollama offline"; st.title = "Start Ollama: ollama serve"; }
+  else if (!h.llm_available) { dot.className = "dot warn"; lbl.textContent = "Model not pulled"; }
+  else { dot.className = "dot ok"; lbl.textContent = h.llm_model; st.title = h.embed_available ? `Hybrid retrieval · ${h.embed_model}` : "BM25 retrieval"; }
+</script>
 </body>
 </html>
