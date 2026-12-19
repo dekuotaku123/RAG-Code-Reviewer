@@ -33,7 +33,7 @@ async function loadHealth() {
   const h = await getHealth();
   const pill = $("#llm-status");
   const dot = pill.querySelector(".dot");
-  const label = pill.querySelector("span:last-child");
+  const label = pill.querySelector(".lbl");
   if (!h.ollama) {
     dot.className = "dot bad";
     label.textContent = "Ollama offline";
@@ -72,8 +72,18 @@ async function selectProject(id) {
   await loadHistory();
 }
 
+function renderCrumbs() {
+  const p = state.project;
+  $("#crumb-project").innerHTML = p
+    ? `${escapeHtml(p.name)} <span class="badge">${p.file_count} files</span>`
+    : `Scratch <span class="badge">no project</span>`;
+  $("#crumb-file").textContent = state.currentPath || "";
+  $("#crumb-file-sep").hidden = !state.currentPath;
+}
+
 function renderProjectMeta() {
   const p = state.project;
+  renderCrumbs();
   $("#project-actions").hidden = !p;
   $("#save-btn").hidden = !p;
   if (!p) {
@@ -188,6 +198,7 @@ function setEditor(content, path = "", language = "") {
   $("#path-input").value = path;
   $("#lang-select").value = LANGS.includes(language) ? language : "";
   state.currentPath = path;
+  renderCrumbs();
   lineHl.style.display = "none";
   updateGutter();
   $$(".tree .node.file").forEach((n) => n.classList.toggle("active", n.dataset.path === path));
